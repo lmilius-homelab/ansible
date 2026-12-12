@@ -7,7 +7,6 @@ http:
       service: service-homeassistant
       tls:
         certResolver: cloudflare
-{% if inventory_hostname == "nas" %}
     router-forgejo:
       entryPoints:
         - websecure
@@ -15,7 +14,6 @@ http:
       service: service-forgejo
       tls:
         certResolver: cloudflare
-{% endif %}
 #    router-syncthing:
 #      entryPoints:
 #        - websecure
@@ -35,12 +33,10 @@ http:
       loadBalancer:
         servers:
         - url: "http://{{ vault_hass_host_ip }}:8123"
-{% if inventory_hostname == "nas" %}
     service-forgejo:
       loadBalancer:
         servers:
-        - url: "http://{{ nas_ip }}:3000"
-{% endif %}
+        - url: "http://{{ vault_nas_host_ip }}:3000"
 #    service-syncthing:
 #      loadBalancer:
 #        servers:
