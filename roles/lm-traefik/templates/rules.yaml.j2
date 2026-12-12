@@ -7,6 +7,15 @@ http:
       service: service-homeassistant
       tls:
         certResolver: cloudflare
+{% if inventory_hostname == "nas" %}
+    router-forgejo:
+      entryPoints:
+        - websecure
+      rule: "Host(`git.{{ local_domain }}`)"
+      service: service-forgejo
+      tls:
+        certResolver: cloudflare
+{% endif %}
 #    router-syncthing:
 #      entryPoints:
 #        - websecure
@@ -26,6 +35,12 @@ http:
       loadBalancer:
         servers:
         - url: "http://{{ vault_hass_host_ip }}:8123"
+{% if inventory_hostname == "nas" %}
+    service-forgejo:
+      loadBalancer:
+        servers:
+        - url: "http://10.10.200.90:3000"
+{% endif %}
 #    service-syncthing:
 #      loadBalancer:
 #        servers:
