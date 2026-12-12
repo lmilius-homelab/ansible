@@ -39,7 +39,7 @@ http:
     service-forgejo:
       loadBalancer:
         servers:
-        - url: "http://10.10.200.90:3000"
+        - url: "http://{{ nas_ip }}:3000"
 {% endif %}
 #    service-syncthing:
 #      loadBalancer:
